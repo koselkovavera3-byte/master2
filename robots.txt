@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Sitemap.xml will be added after the production domain is confirmed.
