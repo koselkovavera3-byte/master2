@@ -7,6 +7,7 @@ const clean=(v,max=2000)=>String(v??"").replace(/[\u0000-\u001F\u007F]/g," ").tr
 if(clean(body.website,200))return res.status(200).json({ok:true});
 const lead={name:clean(body.name,120),contact:clean(body.contact,120),service:clean(body.service,160),object:clean(body.object,120),area:clean(body.area,40),details:clean(body.details,2000)};
 if(!lead.name||!lead.contact||!lead.service)return res.status(400).json({ok:false,error:"Заполните имя, контакт и услугу."});
+if(!["on","true",true].includes(body.consent))return res.status(400).json({ok:false,error:"Необходимо согласие на обработку персональных данных."});
 const message=["НОВАЯ ЗАЯВКА — MASTER 2","", "Имя: "+lead.name,"Контакт: "+lead.contact,"Услуга: "+lead.service,"Объект: "+(lead.object||"Не указан"),"Площадь: "+(lead.area||"Не указана"),"Комментарий: "+(lead.details||"Нет")].join("\n");
 const tg=Boolean(process.env.TELEGRAM_BOT_TOKEN&&process.env.TELEGRAM_CHAT_ID),mail=Boolean(process.env.RESEND_API_KEY&&process.env.LEADS_TO_EMAIL&&process.env.LEADS_FROM_EMAIL);
 if(!tg&&!mail)return res.status(503).json({ok:false,error:"Приём заявок ещё не подключён. Пожалуйста, попробуйте позже."});
