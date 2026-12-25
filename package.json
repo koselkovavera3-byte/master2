@@ -1,0 +1,8 @@
+{
+  "name": "master-2-electrician-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
