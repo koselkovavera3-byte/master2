@@ -54,3 +54,11 @@
 - Added page-specific title/description, Open Graph metadata and JSON-LD structured data to the homepage and five service landing pages.
 - `sitemap.xml` and canonical URLs are intentionally pending: the production domain has not yet been confirmed. Do not publish guessed URLs; add the sitemap and canonical tags after the Vercel production domain is assigned.
 - Before launch, replace the privacy-policy placeholders, confirm business contact details and test lead delivery with configured Telegram or email environment variables.
+
+
+## Lead form attachments
+- The homepage request form accepts up to two JPG, PNG or WebP images, up to 900 KB each.
+- The browser checks file count, MIME type and size; the API additionally validates base64, size and file signatures.
+- Images are forwarded as Telegram photos and/or Resend email attachments when those delivery channels are configured.
+- End-to-end delivery still requires production secrets and a live Vercel deployment. Do not claim a lead was received until a real test confirms it.
+- The privacy policy remains a template: the operator must fill in identity, contact, hosting/processor details, retention and safeguards before launch.
