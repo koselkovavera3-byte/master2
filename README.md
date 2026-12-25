@@ -47,3 +47,10 @@
 ## Честный статус
 
 Код формы и серверный endpoint подготовлены, но доставка заявок не считается настроенной до добавления переменных окружения и успешного end-to-end теста. Публичный production URL не считается готовым, пока Vercel deployment не создан и не проверен.
+
+
+## SEO status
+- Added `robots.txt` allowing public pages and excluding `/api/`.
+- Added page-specific title/description, Open Graph metadata and JSON-LD structured data to the homepage and five service landing pages.
+- `sitemap.xml` and canonical URLs are intentionally pending: the production domain has not yet been confirmed. Do not publish guessed URLs; add the sitemap and canonical tags after the Vercel production domain is assigned.
+- Before launch, replace the privacy-policy placeholders, confirm business contact details and test lead delivery with configured Telegram or email environment variables.
