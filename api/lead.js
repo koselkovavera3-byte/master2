@@ -15,6 +15,6 @@ if(tg)tasks.push(fetch("https://api.telegram.org/bot"+process.env.TELEGRAM_BOT_T
 if(mail)tasks.push(fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:"Bearer "+process.env.RESEND_API_KEY,"Content-Type":"application/json"},body:JSON.stringify({from:process.env.LEADS_FROM_EMAIL,to:[process.env.LEADS_TO_EMAIL],subject:"Новая заявка с сайта MASTER 2",text:message}),signal:AbortSignal.timeout(10000)}).then(r=>{if(!r.ok)throw Error("Email failed");return "email"}));
 const results=await Promise.allSettled(tasks),delivered=results.filter(x=>x.status==="fulfilled").map(x=>x.value);
 if(delivered.length===tasks.length)return res.status(200).json({ok:true,delivered});
-if(delivered.length)return res.status(207).json({ok:false,partial:true,delivered,message:"Заявка доставлена частично. Проверьте второй канал."});
+if(delivered.length)return res.status(200).json({ok:true,partial:true,delivered,message:"Заявка доставлена по одному из подключённых каналов."});
 return res.status(502).json({ok:false,error:"Не удалось доставить заявку. Попробуйте позже."});
 }
